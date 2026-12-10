@@ -32,7 +32,6 @@ test('without WebGL the static fallback stays and nothing breaks', async ({ page
     // @ts-expect-error test override
     HTMLCanvasElement.prototype.getContext = function (type: string, ...rest: unknown[]) {
       if (/webgl/.test(type)) return null;
-      // @ts-expect-error passthrough
       return orig.call(this, type, ...rest);
     };
   });
