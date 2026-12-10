@@ -1,0 +1,38 @@
+---
+import { t, type Locale } from '../i18n';
+interface Row { model: string; params: string; latencyMs: number; map50: number; fallRecall: number }
+interface Props { rows: Row[]; locale: Locale }
+const { rows, locale } = Astro.props;
+const best = rows.reduce((a, b) => (b.map50 > a.map50 ? b : a)).model;
+const fmt = (n: number) => n.toFixed(3);
+---
+<figure data-chart class="glass rounded-3xl p-6 sm:p-8">
+  <figcaption class="flex flex-wrap items-center justify-between gap-3">
+    <span class="font-semibold text-white">{t(locale, 'project.chart')}</span>
+    <span class="flex gap-4 text-xs text-muted">
+      <span class="inline-flex items-center gap-1.5"><i class="h-2 w-4 rounded-full bg-cyan"></i>{t(locale, 'project.chart.map')}</span>
+      <span class="inline-flex items-center gap-1.5"><i class="h-2 w-4 rounded-full bg-violet"></i>{t(locale, 'project.chart.recall')}</span>
+    </span>
+  </figcaption>
+  <div class="mt-6 space-y-6">
+    {rows.map((r) => (
+      <div data-chart-row class="grid gap-2 sm:grid-cols-[9rem_1fr] sm:items-center">
+        <div>
+          <p class:list={['font-mono text-sm font-semibold', r.model === best ? 'text-cyan' : 'text-white']}>{r.model}{r.model === best && ' ★'}</p>
+          <p class="font-mono text-[0.7rem] text-muted">{r.params} · {r.latencyMs} ms</p>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-3">
+            <div class="h-2.5 flex-1 overflow-hidden rounded-full bg-white/5"><div class="bar h-full rounded-full bg-gradient-to-r from-cyan/60 to-cyan" style={`--w:${r.map50 * 100}%`}></div></div>
+            <span class="w-12 text-right font-mono text-xs text-slate-200">{fmt(r.map50)}</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="h-2.5 flex-1 overflow-hidden rounded-full bg-white/5"><div class="bar h-full rounded-full bg-gradient-to-r from-violet/60 to-violet" style={`--w:${r.fallRecall * 100}%`}></div></div>
+            <span class="w-12 text-right font-mono text-xs text-slate-200">{fmt(r.fallRecall)}</span>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</figure>
+<style>.bar { width: var(--w); }</style>

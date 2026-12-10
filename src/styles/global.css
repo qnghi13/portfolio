@@ -67,3 +67,16 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+
+@layer components {
+  .prose-dark { color: #cbd5e1; font-size: 1.05rem; line-height: 1.8; }
+  .prose-dark h2 { margin-top: 3rem; font-size: 1.6rem; font-weight: 700; color: white; letter-spacing: -0.01em; }
+  .prose-dark h2::before { content: ''; display: block; width: 2.5rem; height: 3px; margin-bottom: 1rem; border-radius: 99px; background: linear-gradient(90deg, var(--color-cyan), var(--color-violet)); }
+  .prose-dark p { margin-top: 1rem; }
+  .prose-dark ul { margin-top: 1rem; display: grid; gap: .6rem; }
+  .prose-dark li { position: relative; padding-left: 1.5rem; }
+  .prose-dark li::before { content: ''; position: absolute; left: .25rem; top: .72em; width: 6px; height: 6px; border-radius: 99px; background: var(--color-cyan); box-shadow: 0 0 10px var(--color-cyan); }
+  .prose-dark strong { color: white; font-weight: 600; }
+  .prose-dark em { color: #e2e8f0; }
+  .prose-dark code { font-family: var(--font-mono); font-size: .9em; color: var(--color-cyan); }
+}

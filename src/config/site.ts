@@ -7,5 +7,5 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/ngh%E1%BB%8B-phan-2557a7391/',
   cvPath: '/cv.pdf',
   url: 'https://qnghi13.cv',
-  youtubeDemoId: null as string | null,
+  youtubeDemoId: (import.meta.env?.PUBLIC_YT_ID as string | undefined) ?? null,
 } as const;

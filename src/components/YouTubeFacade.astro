@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+interface Props { id: string; title: string; playLabel: string }
+const { id, title, playLabel } = Astro.props;
+---
+<div data-youtube={id} data-title={title} class="yt group relative aspect-video overflow-hidden rounded-3xl border border-line bg-ink-2">
+  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" class="h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-[1.02] group-hover:opacity-100" />
+  <button type="button" class="absolute inset-0 grid place-items-center" aria-label={playLabel}>
+    <span class="grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-cyan to-violet text-ink shadow-[0_0_60px_rgb(34_211_238/.6)] transition-transform group-hover:scale-110">
+      <Icon name="play" size={30} />
+    </span>
+  </button>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-youtube]').forEach((el) => {
+    el.querySelector('button')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${el.dataset.youtube}?autoplay=1&rel=0`;
+      iframe.title = el.dataset.title ?? 'Demo video';
+      iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.className = 'absolute inset-0 h-full w-full';
+      el.replaceChildren(iframe);
+    }, { once: true });
+  });
+</script>

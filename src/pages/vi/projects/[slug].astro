@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectPage from '../../../components/ProjectPage.astro';
+export async function getStaticPaths() {
+  const items = await getCollection('projects', (p) => p.data.lang === 'vi');
+  return items.map((project) => ({ params: { slug: project.data.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+---
+<ProjectPage project={project} locale="vi" />

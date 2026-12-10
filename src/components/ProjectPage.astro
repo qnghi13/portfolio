@@ -1,0 +1,92 @@
+---
+import { Image } from 'astro:assets';
+import { render, getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from './Icon.astro';
+import HeroVisual from './HeroVisual.astro';
+import ModelChart from './ModelChart.astro';
+import YouTubeFacade from './YouTubeFacade.astro';
+import { SITE } from '../config/site';
+import { localizePath, t, type Locale } from '../i18n';
+
+interface Props { project: CollectionEntry<'projects'>; locale: Locale }
+const { project, locale } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const all = (await getCollection('projects', (p) => p.data.lang === locale)).sort((a, b) => a.data.order - b.data.order);
+const next = all[(all.findIndex((p) => p.data.slug === d.slug) + 1) % all.length].data;
+const backHref = `${localizePath('/', locale)}#projects`;
+const showVideo = d.video && SITE.youtubeDemoId;
+---
+<BaseLayout title={`${d.title} — ${SITE.name}`} description={d.summary}>
+  <div class="bg-aurora fixed inset-0 -z-10" aria-hidden="true"></div>
+  <div class="pointer-events-none fixed -right-40 top-20 -z-10 w-[640px] opacity-40" aria-hidden="true"><HeroVisual /></div>
+
+  <article class="px-6 pt-32 pb-24">
+    <div class="mx-auto max-w-4xl">
+      <a href={backHref} class="inline-flex items-center gap-2 text-sm text-muted hover:text-white"><Icon name="arrow-left" size={16} /> {t(locale, 'project.back')}</a>
+
+      <header class="mt-8">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-mono text-xs text-muted">{String(d.order).padStart(2, '0')}</span>
+          {d.featured && <span class="tag !border-cyan/40 !text-cyan">{t(locale, 'projects.featured')}</span>}
+          {d.status === 'in-progress' && <span class="tag !border-amber-300/40 !text-amber-200">{t(locale, 'status.in-progress')}</span>}
+        </div>
+        <h1 class="mt-4 text-4xl font-extrabold tracking-tight text-white text-balance sm:text-5xl">{d.title}</h1>
+        <p class="mt-5 text-lg text-slate-300 text-pretty">{d.summary}</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href={d.github} target="_blank" rel="noopener" class="btn btn-primary"><Icon name="github" /> GitHub</a>
+          <a href={SITE.cvPath} download="CV-PhanHoangQuangNghi.pdf" class="btn btn-ghost"><Icon name="download" size={16} /> {t(locale, 'nav.cv')}</a>
+        </div>
+      </header>
+
+      {d.metrics.length > 0 && (
+        <dl data-project-metrics class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {d.metrics.map((m) => (
+            <div class="glass rounded-2xl p-4">
+              <dt class="sr-only">{m.label}</dt>
+              <dd class="font-mono text-xl font-semibold text-white">{m.value}</dd>
+              <dd class="mt-1 text-xs leading-snug text-muted">{m.label}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {showVideo && (
+        <section class="mt-12" aria-label={t(locale, 'project.video')}>
+          <YouTubeFacade id={SITE.youtubeDemoId!} title={`${d.title} — ${t(locale, 'project.video')}`} playLabel={t(locale, 'project.play')} />
+        </section>
+      )}
+
+      {d.chart && <div class="mt-12"><ModelChart rows={d.chart} locale={locale} /></div>}
+
+      <div class="prose-dark mt-14"><Content /></div>
+
+      <section class="mt-12">
+        <h2 class="text-sm font-semibold uppercase tracking-widest text-muted">{t(locale, 'project.stack')}</h2>
+        <ul data-tech class="mt-4 flex flex-wrap gap-2">{d.tech.map((x) => <li class="tag !text-sm">{x}</li>)}</ul>
+      </section>
+
+      {d.images.length > 0 && (
+        <section class="mt-14">
+          <h2 class="text-sm font-semibold uppercase tracking-widest text-muted">{t(locale, 'project.media')}</h2>
+          <div data-gallery class="mt-5 grid gap-5">
+            {d.images.map((img) => (
+              <figure class="overflow-hidden rounded-3xl border border-line bg-ink-2">
+                <Image src={img.src} alt={img.alt} widths={[640, 960, 1440]} sizes="(min-width: 900px) 896px, 100vw" class="w-full" />
+                <figcaption class="border-t border-line px-5 py-3 text-sm text-muted">{img.alt}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <nav class="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8" aria-label="Project navigation">
+        <a href={backHref} class="inline-flex items-center gap-2 text-sm text-muted hover:text-white"><Icon name="arrow-left" size={16} /> {t(locale, 'project.back')}</a>
+        <a href={localizePath(`/projects/${next.slug}/`, locale)} class="group inline-flex items-center gap-2 text-right font-semibold text-white">
+          <span class="text-balance">{next.title}</span> <Icon name="arrow" class="transition-transform group-hover:translate-x-1" />
+        </a>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>
