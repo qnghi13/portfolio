@@ -15,7 +15,7 @@ const projects = defineCollection({
       summary: z.string(),
       metrics: z.array(z.object({ label: z.string(), value: z.string() })),
       tech: z.array(z.string()),
-      github: z.string().url(),
+      github: z.url(),
       images: z.array(z.object({ src: image(), alt: z.string() })).default([]),
       video: z.boolean().default(false),
       chart: z
