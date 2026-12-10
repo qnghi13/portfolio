@@ -6,10 +6,10 @@ order: 2
 status: done
 summary: A chatbot that answers Vietnamese labor law questions only from retrieved legal text — and cites the exact article and clause behind every answer.
 metrics:
-  - { label: every answer cites its source, value: "Article + clause" }
-  - { label: hybrid retrieval, then reranking, value: "Semantic + BM25" }
-  - { label: tracks amended / replaced / repealed laws, value: "Neo4j graph" }
-  - { label: evaluation framework, value: "Ragas" }
+  - { label: "every answer cites its source", value: "Article + clause" }
+  - { label: "hybrid retrieval, then reranking", value: "Semantic + BM25" }
+  - { label: "tracks amended / replaced / repealed laws", value: "Neo4j graph" }
+  - { label: "evaluation framework", value: "Ragas" }
 tech: [Python, LangChain, ChromaDB, BM25, bge-reranker-v2-m3, Neo4j, Streamlit, Groq API, Ragas]
 github: https://github.com/qnghi13/legal-rag-bot
 images:

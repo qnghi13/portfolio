@@ -7,13 +7,13 @@ featured: true
 status: done
 summary: Upload messy CSV, Excel or SQLite files, ask in English or Vietnamese, and get answers you can trace back to the exact SQL — run in sandboxed containers and checked by code.
 metrics:
-  - { label: correct on 150 held-out questions, value: "60%" }
-  - { label: unanswered (abstained, not guessed), value: "9%" }
-  - { label: cost per question (20B open-weight), value: "~$0.002" }
-  - { label: median latency per question, value: "6 s" }
-  - { label: more correct answers vs. one-shot text-to-SQL, value: "+36%" }
-  - { label: fewer unanswered questions vs. baseline, value: "−69%" }
-  - { label: local Gemma 12B on vLLM vs. hosted 20B, value: "66% vs 62%" }
+  - { label: "correct on 150 held-out questions", value: "60%" }
+  - { label: "unanswered (abstained, not guessed)", value: "9%" }
+  - { label: "cost per question (20B open-weight)", value: "~$0.002" }
+  - { label: "median latency per question", value: "6 s" }
+  - { label: "more correct answers vs. one-shot text-to-SQL", value: "+36%" }
+  - { label: "fewer unanswered questions vs. baseline", value: "−69%" }
+  - { label: "local Gemma 12B on vLLM vs. hosted 20B", value: "66% vs 62%" }
 tech: [Python, LangGraph, FastAPI, PostgreSQL, DuckDB, Docker, vLLM, OpenTelemetry, Prometheus]
 github: https://github.com/qnghi13/DA-Agent
 video: true

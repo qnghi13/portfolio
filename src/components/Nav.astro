@@ -9,9 +9,12 @@ const links = ['projects', 'skills', 'about', 'contact'].map((id) => ({ id, href
 <header class="fixed inset-x-0 top-0 z-50">
   <nav class="glass nav-solid mx-auto mt-3 flex max-w-6xl items-center justify-between gap-4 rounded-full px-4 py-2.5 sm:px-5 w-[calc(100%-1.5rem)]" aria-label="Main">
     <a href={home} class="font-extrabold tracking-tight text-lg text-white" aria-label={`QN. ${SITE.name}`}>QN<span class="text-cyan">.</span></a>
-    <ul class="hidden items-center gap-1 text-sm md:flex">
-      {links.map((l) => <li><a href={l.href} data-nav={l.id} class="nav-link">{l.label}</a></li>)}
-    </ul>
+    <div data-nav-track class="relative hidden md:block">
+      <span data-nav-pill class="nav-pill" aria-hidden="true"></span>
+      <ul class="relative flex items-center gap-1 text-sm">
+        {links.map((l) => <li><a href={l.href} data-nav={l.id} class="nav-link">{l.label}</a></li>)}
+      </ul>
+    </div>
     <div class="flex items-center gap-2">
       <LangSwitch />
       <a href={SITE.cvPath} download="CV-PhanHoangQuangNghi.pdf" class="btn btn-primary hidden !px-4 !py-2 !text-sm sm:inline-flex">{t(locale, 'nav.cv')}</a>
@@ -31,10 +34,19 @@ const links = ['projects', 'skills', 'about', 'contact'].map((id) => ({ id, href
   const btn = document.getElementById('menu-btn');
   const menu = document.getElementById('mobile-menu');
   if (btn && menu) {
-    const set = (open: boolean) => { btn.setAttribute('aria-expanded', String(open)); menu.hidden = !open; };
-    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      if (open) menu.querySelector<HTMLElement>('a')?.focus();
+    };
+    btn.addEventListener('click', () => set(!isOpen()));
     menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !isOpen()) return;
+      set(false);
+      btn.focus();
+    });
   }
 
   // Scrollspy: mark the link of the section crossing the middle of the viewport.
@@ -44,10 +56,30 @@ const links = ['projects', 'skills', 'about', 'contact'].map((id) => ({ id, href
   const sections = Array.from(navLinks.keys()).map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
   if (sections.length) {
     const visible = new Set<string>();
-    const mark = () => {
-      const current = sections.find((s) => visible.has(s.id))?.id;
-      navLinks.forEach((a, id) => (id === current ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    const track = document.querySelector<HTMLElement>('[data-nav-track]');
+    const pill = document.querySelector<HTMLElement>('[data-nav-pill]');
+    let current: string | undefined;
+    // Slide the single pill to the active link; appear in place (no slide) when coming from the hero.
+    const placePill = () => {
+      if (!track || !pill) return;
+      const link = current ? navLinks.get(current) : undefined;
+      if (!link || !link.offsetWidth) return pill.classList.remove('is-on');
+      const t = track.getBoundingClientRect();
+      const l = link.getBoundingClientRect();
+      const wasOn = pill.classList.contains('is-on');
+      if (!wasOn) pill.classList.add('no-anim');
+      pill.style.setProperty('--x', `${l.left - t.left}px`);
+      pill.style.setProperty('--w', `${l.width}px`);
+      if (!wasOn) { void pill.offsetWidth; pill.classList.remove('no-anim'); }
+      pill.classList.add('is-on');
     };
+    const mark = () => {
+      current = sections.find((s) => visible.has(s.id))?.id;
+      navLinks.forEach((a, id) => (id === current ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+      placePill();
+    };
+    addEventListener('resize', placePill, { passive: true });
+    document.fonts?.ready.then(placePill);
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
       mark();

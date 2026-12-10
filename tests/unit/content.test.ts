@@ -68,3 +68,15 @@ test('project bodies have the three sections', () => {
       for (const h of heads[lang]) expect(body).toContain(h);
     }
 });
+
+test('metric labels parse whole (no YAML comma splitting)', () => {
+  for (const lang of ['en', 'vi']) {
+    for (const slug of SLUGS) {
+      for (const m of read(lang, slug).data.metrics as Record<string, unknown>[]) {
+        expect(Object.keys(m).sort(), `${lang}/${slug}: ${JSON.stringify(m)}`).toEqual(['label', 'value']);
+        const label = String(m.label);
+        expect(label.split('(').length, `${lang}/${slug}: ${label}`).toBe(label.split(')').length);
+      }
+    }
+  }
+});

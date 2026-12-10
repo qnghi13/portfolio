@@ -6,9 +6,9 @@ order: 3
 status: done
 summary: Detects falls from live video in real time. Three detectors were fine-tuned and compared; the lightest one won on both accuracy and speed.
 metrics:
-  - { label: mAP@50 (YOLOv8n), value: "0.854" }
-  - { label: overall recall, value: "0.861" }
-  - { label: fall-class recall, value: "0.930" }
+  - { label: "mAP@50 (YOLOv8n)", value: "0.854" }
+  - { label: "overall recall", value: "0.861" }
+  - { label: "fall-class recall", value: "0.930" }
 tech: [Python, Ultralytics YOLO, OpenCV]
 github: https://github.com/qnghi13/Fall-Detection-System
 chart:

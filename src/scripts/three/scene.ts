@@ -161,7 +161,7 @@ export function initNeuralScene(canvas: HTMLCanvasElement, tier: Tier): NeuralSc
   // Where each shape sits on screen: [x, y] in world units, per layout.
   function offsets(): [number, number][] {
     const wide = camera.aspect > 1.1;
-    const heroX = wide ? Math.min(2.1, 1.1 * camera.aspect) : 0;
+    const heroX = wide ? Math.min(2.3, 1.45 * camera.aspect) : 0;
     return wide
       ? [[heroX, 0], [0, 0], [0, 0], [0, -1.9]]
       : [[0, 0.9], [0, 0], [0, 0], [0, -1.7]];
@@ -174,7 +174,7 @@ export function initNeuralScene(canvas: HTMLCanvasElement, tier: Tier): NeuralSc
     const o = offsets();
     group.position.x = o[i][0] + (o[i + 1][0] - o[i][0]) * t;
     group.position.y = o[i][1] + (o[i + 1][1] - o[i][1]) * t;
-    group.scale.setScalar(narrow ? 0.62 : 1);
+    group.scale.setScalar(narrow ? 0.62 : Math.min(1, Math.max(0.8, camera.aspect / 1.6)));
     const heroW = i === 0 ? 1 - t : 0;
     pointMat.uniforms.uNodeBoost.value = heroW * (narrow ? 0.35 : 1);
     // On phones the network sits behind the name: keep it soft so text stays readable.

@@ -84,3 +84,19 @@ test.describe('phones', () => {
     expect(await page.evaluate(() => (window as any).__glCalls)).toBe(0);
   });
 });
+
+test('losing the WebGL context falls back to the static visual', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/');
+  await page.waitForFunction(() => (window as any).__neural?.ready === true);
+  await page.evaluate(() => {
+    const c = document.querySelector('canvas#neural') as HTMLCanvasElement;
+    const gl = (c.getContext('webgl2') || c.getContext('webgl')) as WebGLRenderingContext;
+    gl.getExtension('WEBGL_lose_context')!.loseContext();
+  });
+  await expect(page.locator('canvas#neural')).toHaveCount(0);
+  await expect(page.locator('html')).not.toHaveClass(/has-webgl/);
+  await expect(page.locator('#hero-visual svg')).toBeVisible();
+  expect(errors).toEqual([]);
+});

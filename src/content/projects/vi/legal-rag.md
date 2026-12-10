@@ -6,10 +6,10 @@ order: 2
 status: done
 summary: Chatbot trả lời câu hỏi về Luật Lao động Việt Nam chỉ dựa trên văn bản pháp luật truy xuất được — và trích dẫn chính xác điều, khoản cho mỗi câu trả lời.
 metrics:
-  - { label: mọi câu trả lời đều trích nguồn, value: "Article + clause" }
-  - { label: truy xuất lai rồi xếp hạng lại, value: "Semantic + BM25" }
-  - { label: theo dõi luật được sửa đổi / thay thế / bãi bỏ, value: "Neo4j graph" }
-  - { label: khung đánh giá, value: "Ragas" }
+  - { label: "mọi câu trả lời đều trích nguồn", value: "Article + clause" }
+  - { label: "truy xuất lai rồi xếp hạng lại", value: "Semantic + BM25" }
+  - { label: "theo dõi luật được sửa đổi / thay thế / bãi bỏ", value: "Neo4j graph" }
+  - { label: "khung đánh giá", value: "Ragas" }
 tech: [Python, LangChain, ChromaDB, BM25, bge-reranker-v2-m3, Neo4j, Streamlit, Groq API, Ragas]
 github: https://github.com/qnghi13/legal-rag-bot
 images:

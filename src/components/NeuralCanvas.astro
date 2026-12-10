@@ -51,17 +51,30 @@
     document.documentElement.classList.add('has-webgl');
     requestAnimationFrame(() => wrap.classList.add('is-on'));
     Object.assign(api, { frames: scene.frames, state: scene.state });
+    const cleanups: (() => void)[] = [];
+    // If the GPU drops the context (driver reset, too many tabs), tear the scene down and show the static SVG again.
+    canvas.addEventListener('webglcontextlost', () => {
+      cleanups.forEach((fn) => fn());
+      scene.dispose();
+      wrap.remove();
+      document.documentElement.classList.remove('has-webgl');
+      api.ready = false;
+    }, { once: true });
 
     if (tier === 'static') {
       // No scroll animation: just dim the scene once the hero leaves the viewport.
       const hero = document.getElementById('hero');
       // entries can batch several changes for the hero: the last one is current
-      if (hero) new IntersectionObserver((entries) => wrap.classList.toggle('is-dim', !entries[entries.length - 1].isIntersecting)).observe(hero);
+      if (hero) {
+        const io = new IntersectionObserver((entries) => wrap.classList.toggle('is-dim', !entries[entries.length - 1].isIntersecting));
+        io.observe(hero);
+        cleanups.push(() => io.disconnect());
+      }
     } else {
       gsap.registerPlugin(ScrollTrigger);
       const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-morph]'));
       sections.slice(1).forEach((sec, i) => {
-        ScrollTrigger.create({
+        const st = ScrollTrigger.create({
           trigger: sec,
           start: 'top bottom',
           end: 'top 30%',
@@ -70,15 +83,19 @@
           onLeave: () => scene.setMorph(i, 1),
           onLeaveBack: () => scene.setMorph(i, 0),
         });
+        cleanups.push(() => st.kill());
       });
       // Dim behind reading sections, brighten again for the contact finale.
       const hero = document.getElementById('hero');
       const contact = document.getElementById('contact');
-      if (hero) gsap.fromTo(canvas, { opacity: 1 }, { opacity: 0.35, ease: 'none', scrollTrigger: { trigger: hero, start: 'center top', end: 'bottom top', scrub: true } });
-      if (contact) gsap.fromTo(canvas, { opacity: 0.35 }, { opacity: 0.9, ease: 'none', immediateRender: false, scrollTrigger: { trigger: contact, start: 'top bottom', end: 'top 30%', scrub: true } });
-      window.addEventListener('pointermove', (e) => {
-        scene.setPointer((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
-      }, { passive: true });
+      const tweens = [
+        hero && gsap.fromTo(canvas, { opacity: 1 }, { opacity: 0.35, ease: 'none', scrollTrigger: { trigger: hero, start: 'center top', end: 'bottom top', scrub: true } }),
+        contact && gsap.fromTo(canvas, { opacity: 0.35 }, { opacity: 0.9, ease: 'none', immediateRender: false, scrollTrigger: { trigger: contact, start: 'top bottom', end: 'top 30%', scrub: true } }),
+      ];
+      cleanups.push(() => tweens.forEach((tw) => { if (tw) { tw.scrollTrigger?.kill(); tw.kill(); } }));
+      const onPointer = (e: PointerEvent) => scene.setPointer((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+      window.addEventListener('pointermove', onPointer, { passive: true });
+      cleanups.push(() => window.removeEventListener('pointermove', onPointer));
       ScrollTrigger.refresh();
     }
     api.ready = true;

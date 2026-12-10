@@ -6,9 +6,9 @@ order: 3
 status: done
 summary: Phát hiện té ngã từ video trực tiếp theo thời gian thực. Ba mô hình được fine-tune và so sánh; mô hình nhẹ nhất thắng cả về độ chính xác lẫn tốc độ.
 metrics:
-  - { label: mAP@50 (YOLOv8n), value: "0.854" }
-  - { label: recall tổng thể, value: "0.861" }
-  - { label: recall lớp té ngã, value: "0.930" }
+  - { label: "mAP@50 (YOLOv8n)", value: "0.854" }
+  - { label: "recall tổng thể", value: "0.861" }
+  - { label: "recall lớp té ngã", value: "0.930" }
 tech: [Python, Ultralytics YOLO, OpenCV]
 github: https://github.com/qnghi13/Fall-Detection-System
 chart:

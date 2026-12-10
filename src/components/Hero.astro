@@ -19,12 +19,14 @@ const { locale } = Astro.props;
       </h1>
       <p class="hero-in mt-5 font-mono text-sm tracking-[0.2em] text-cyan uppercase">{SITE.role}</p>
       <p class="hero-rise mt-6 max-w-xl text-xl font-medium text-slate-100 text-balance sm:text-2xl">{t(locale, 'hero.tagline')}</p>
-      <p class="hero-in mt-4 max-w-xl text-base text-muted text-pretty">{t(locale, 'hero.sub')}</p>
+      <p class="hero-in mt-4 max-w-lg text-base text-muted text-pretty">{t(locale, 'hero.sub')}</p>
       <div class="hero-in mt-9 flex flex-wrap items-center gap-3">
         <a href={`${localizePath('/', locale)}#projects`} class="btn btn-primary">{t(locale, 'hero.ctaProjects')} <Icon name="arrow" size={16} /></a>
         <a href={SITE.cvPath} download="CV-PhanHoangQuangNghi.pdf" class="btn btn-ghost"><Icon name="download" size={16} /> {t(locale, 'hero.ctaCv')}</a>
-        <a href={SITE.github} target="_blank" rel="noopener" class="btn btn-ghost !px-3" aria-label="GitHub"><Icon name="github" /></a>
-        <a href={SITE.linkedin} target="_blank" rel="noopener" class="btn btn-ghost !px-3" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+        <div class="flex gap-3">
+          <a href={SITE.github} target="_blank" rel="noopener" class="btn btn-ghost !px-3" aria-label="GitHub"><Icon name="github" /></a>
+          <a href={SITE.linkedin} target="_blank" rel="noopener" class="btn btn-ghost !px-3" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+        </div>
       </div>
     </div>
     <div class="relative hidden lg:block"><HeroVisual /></div>

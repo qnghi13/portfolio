@@ -29,7 +29,7 @@ const cover = d.featured ? d.images[0] : undefined;
       <h3 class="mt-4 text-xl font-bold text-white text-balance sm:text-2xl">{d.title}</h3>
       <p class="mt-3 text-sm leading-relaxed text-muted text-pretty sm:text-base">{d.summary}</p>
       {d.metrics.length > 0 && (
-        <dl class:list={['mt-6 grid grid-cols-2 gap-3', d.featured && 'sm:grid-cols-3']}>
+        <dl class:list={['mt-6 grid grid-cols-2 gap-3 max-sm:[&>*:last-child:nth-child(odd)]:col-span-2', d.featured && 'sm:grid-cols-3']}>
           {d.metrics.slice(0, d.featured ? 3 : 2).map((m) => (
             <div class="min-w-0 rounded-2xl border border-line bg-white/[.02] p-3">
               <dt class="sr-only">{m.label}</dt>
@@ -50,7 +50,7 @@ const cover = d.featured ? d.images[0] : undefined;
     {cover && (
       <a href={href} data-cover class="relative block overflow-hidden lg:my-8 lg:mr-8 lg:rounded-2xl border-t border-line lg:border" tabindex="-1" aria-hidden="true">
         <Image src={cover.src} alt="" widths={[480, 760, 1100]} sizes="(min-width: 1024px) 560px, 100vw" class="h-full w-full object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.03]" />
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"></div>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent"></div>
       </a>
     )}
   </div>

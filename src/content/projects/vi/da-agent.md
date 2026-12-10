@@ -7,13 +7,13 @@ featured: true
 status: done
 summary: Tải lên file CSV, Excel hay SQLite lộn xộn, hỏi bằng tiếng Việt hoặc tiếng Anh, và nhận câu trả lời truy ngược được tới đúng câu SQL — chạy trong container cô lập và được kiểm tra bằng code.
 metrics:
-  - { label: trả lời đúng trên 150 câu hỏi held-out, value: "60%" }
-  - { label: không trả lời (từ chối thay vì đoán), value: "9%" }
-  - { label: chi phí mỗi câu hỏi (mô hình open-weight 20B), value: "~$0.002" }
-  - { label: độ trễ trung vị mỗi câu hỏi, value: "6 s" }
-  - { label: câu đúng nhiều hơn so với text-to-SQL một bước, value: "+36%" }
-  - { label: câu không trả lời ít hơn so với baseline, value: "−69%" }
-  - { label: Gemma 12B chạy local trên vLLM so với 20B qua API, value: "66% vs 62%" }
+  - { label: "trả lời đúng trên 150 câu hỏi held-out", value: "60%" }
+  - { label: "không trả lời (từ chối thay vì đoán)", value: "9%" }
+  - { label: "chi phí mỗi câu hỏi (mô hình open-weight 20B)", value: "~$0.002" }
+  - { label: "độ trễ trung vị mỗi câu hỏi", value: "6 s" }
+  - { label: "câu đúng nhiều hơn so với text-to-SQL một bước", value: "+36%" }
+  - { label: "câu không trả lời ít hơn so với baseline", value: "−69%" }
+  - { label: "Gemma 12B chạy local trên vLLM so với 20B qua API", value: "66% vs 62%" }
 tech: [Python, LangGraph, FastAPI, PostgreSQL, DuckDB, Docker, vLLM, OpenTelemetry, Prometheus]
 github: https://github.com/qnghi13/DA-Agent
 video: true

@@ -4,7 +4,7 @@ import { t, type Locale } from '../i18n';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 ---
-<section id="about" class="relative z-10 px-6 py-28 sm:py-36">
+<section id="about" class="relative z-10 px-6 py-20 sm:py-32">
   <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.2fr_.8fr] lg:items-start">
     <div>
       <SectionHeading eyebrow={t(locale, 'about.eyebrow')} title={t(locale, 'about.title')} />
