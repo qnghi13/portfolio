@@ -45,7 +45,12 @@
     requestAnimationFrame(() => wrap.classList.add('is-on'));
     Object.assign(api, { frames: scene.frames, state: scene.state });
 
-    if (tier !== 'static') {
+    if (tier === 'static') {
+      // No scroll animation: just dim the scene once the hero leaves the viewport.
+      const hero = document.getElementById('hero');
+      // entries can batch several changes for the hero: the last one is current
+      if (hero) new IntersectionObserver((entries) => wrap.classList.toggle('is-dim', !entries[entries.length - 1].isIntersecting)).observe(hero);
+    } else {
       gsap.registerPlugin(ScrollTrigger);
       const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-morph]'));
       sections.slice(1).forEach((sec, i) => {
@@ -93,6 +98,7 @@
 <style is:global>
   .neural-wrap { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; }
   .neural-wrap.is-on { opacity: 1; }
+  .neural-wrap.is-on.is-dim { opacity: 0.3; }
   .neural-wrap canvas { display: block; width: 100%; height: 100%; }
   .has-webgl .hero-visual svg { opacity: 0; transition: opacity .8s; }
 </style>

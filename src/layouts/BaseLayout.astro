@@ -29,10 +29,14 @@ const viPath = localizePath(path, 'vi');
     <meta name="theme-color" content="#05060f" />
     <meta name="color-scheme" content="dark" />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={abs(path)} />
-    <link rel="alternate" hreflang="en" href={abs(enPath)} />
-    <link rel="alternate" hreflang="vi" href={abs(viPath)} />
-    <link rel="alternate" hreflang="x-default" href={abs(enPath)} />
+    {!noindex && (
+      <>
+        <link rel="canonical" href={abs(path)} />
+        <link rel="alternate" hreflang="en" href={abs(enPath)} />
+        <link rel="alternate" hreflang="vi" href={abs(viPath)} />
+        <link rel="alternate" hreflang="x-default" href={abs(enPath)} />
+      </>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />

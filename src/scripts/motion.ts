@@ -75,7 +75,7 @@ export function initMotion({ reducedMotion }: MotionOptions) {
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!finePointer) return;
   initTilt();
-  const lenis = new Lenis({ duration: 1.1, anchors: { offset: -80 }, smoothWheel: true });
+  const lenis = new Lenis({ duration: 1.1, anchors: true, smoothWheel: true });
   const raf = (time: number) => { lenis.raf(time); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
   (window as any).__lenis = lenis;
