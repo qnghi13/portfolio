@@ -1,0 +1,11 @@
+---
+import { SITE } from '../config/site';
+import { getLocale, t } from '../i18n';
+const locale = getLocale(Astro.url);
+---
+<footer class="relative z-10 border-t border-line">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-muted sm:flex-row">
+    <p>© {new Date().getFullYear()} {SITE.name}</p>
+    <p class="font-mono text-xs">{t(locale, 'footer.built')}</p>
+  </div>
+</footer>
