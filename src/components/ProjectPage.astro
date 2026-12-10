@@ -1,4 +1,5 @@
 ---
+import { isWordyMetric } from '../data/metric';
 import { Image } from 'astro:assets';
 import { render, getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -43,9 +44,9 @@ const showVideo = d.video && SITE.youtubeDemoId;
       {d.metrics.length > 0 && (
         <dl data-project-metrics class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {d.metrics.map((m) => (
-            <div class="glass rounded-2xl p-4">
+            <div class="glass min-w-0 rounded-2xl p-4">
               <dt class="sr-only">{m.label}</dt>
-              <dd class="font-mono text-xl font-semibold text-white">{m.value}</dd>
+              <dd data-metric-value class:list={['font-semibold text-white', isWordyMetric(m.value) ? 'metric-phrase text-base leading-snug sm:text-lg' : 'font-mono text-xl']}>{m.value}</dd>
               <dd class="mt-1 text-xs leading-snug text-muted">{m.label}</dd>
             </div>
           ))}
