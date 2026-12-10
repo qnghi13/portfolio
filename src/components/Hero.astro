@@ -14,11 +14,11 @@ const { locale } = Astro.props;
         {t(locale, 'hero.available')}
       </p>
       <p class="hero-in mt-7 text-lg text-muted">{t(locale, 'hero.greeting')}</p>
-      <h1 class="hero-in mt-1 text-[2.6rem] leading-[1.05] font-extrabold tracking-tight text-white sm:text-7xl">
+      <h1 class="hero-rise mt-1 text-[2.6rem] leading-[1.05] font-extrabold tracking-tight text-white sm:text-7xl">
         Phan Hoàng{" "}<br /><span class="text-gradient">Quang Nghị</span>
       </h1>
       <p class="hero-in mt-5 font-mono text-sm tracking-[0.2em] text-cyan uppercase">{SITE.role}</p>
-      <p class="hero-in mt-6 max-w-xl text-xl font-medium text-slate-100 text-balance sm:text-2xl">{t(locale, 'hero.tagline')}</p>
+      <p class="hero-rise mt-6 max-w-xl text-xl font-medium text-slate-100 text-balance sm:text-2xl">{t(locale, 'hero.tagline')}</p>
       <p class="hero-in mt-4 max-w-xl text-base text-muted text-pretty">{t(locale, 'hero.sub')}</p>
       <div class="hero-in mt-9 flex flex-wrap items-center gap-3">
         <a href={`${localizePath('/', locale)}#projects`} class="btn btn-primary">{t(locale, 'hero.ctaProjects')} <Icon name="arrow" size={16} /></a>
@@ -39,5 +39,8 @@ const { locale } = Astro.props;
   .hero-in { animation: hero-in .9s cubic-bezier(.2,.7,.2,1) both; }
   .hero-in:nth-child(2) { animation-delay: .05s } .hero-in:nth-child(3) { animation-delay: .12s } .hero-in:nth-child(4) { animation-delay: .2s }
   .hero-in:nth-child(5) { animation-delay: .28s } .hero-in:nth-child(6) { animation-delay: .34s } .hero-in:nth-child(7) { animation-delay: .4s }
+  /* LCP candidates: move only, never start invisible */
+  .hero-rise { animation: hero-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes hero-rise { from { transform: translateY(14px) } to { transform: none } }
   @keyframes hero-in { from { opacity: 0; transform: translateY(18px); filter: blur(6px) } to { opacity: 1; transform: none; filter: none } }
 </style>

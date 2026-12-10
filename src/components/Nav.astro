@@ -8,7 +8,7 @@ const links = ['projects', 'skills', 'about', 'contact'].map((id) => ({ href: `$
 ---
 <header class="fixed inset-x-0 top-0 z-50">
   <nav class="glass nav-solid mx-auto mt-3 flex max-w-6xl items-center justify-between gap-4 rounded-full px-4 py-2.5 sm:px-5 w-[calc(100%-1.5rem)]" aria-label="Main">
-    <a href={home} class="font-extrabold tracking-tight text-lg text-white" aria-label={SITE.name}>QN<span class="text-cyan">.</span></a>
+    <a href={home} class="font-extrabold tracking-tight text-lg text-white" aria-label={`QN. ${SITE.name}`}>QN<span class="text-cyan">.</span></a>
     <ul class="hidden items-center gap-7 text-sm text-slate-300 md:flex">
       {links.map((l) => <li><a href={l.href} class="transition-colors hover:text-white">{l.label}</a></li>)}
     </ul>

@@ -73,9 +73,20 @@
   }
 
   if (tier !== 'off') {
+    const isPhone = matchMedia('(pointer: coarse)').matches || innerWidth < 768;
     const idle = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
-    const go = () => idle(() => void start().catch(() => document.getElementById('neural')?.remove()));
-    if (document.readyState === 'complete') go();
+    let started = false;
+    const go = () => {
+      if (started) return;
+      started = true;
+      idle(() => void start().catch(() => document.querySelector('.neural-wrap')?.remove()));
+    };
+    if (isPhone) {
+      // Phones: keep the main thread free for first paint; start the scene on first interaction.
+      const evs = ['pointerdown', 'touchstart', 'scroll', 'wheel', 'keydown'] as const;
+      const once = () => { evs.forEach((e) => removeEventListener(e, once)); go(); };
+      evs.forEach((e) => addEventListener(e, once, { passive: true, once: true }));
+    } else if (document.readyState === 'complete') go();
     else addEventListener('load', go, { once: true });
   }
 </script>

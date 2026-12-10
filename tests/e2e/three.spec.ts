@@ -56,3 +56,16 @@ test('scrolling to contact morphs the scene', async ({ page }) => {
   const s = await page.evaluate(() => (window as any).__neural.state());
   expect(s.index + s.t).toBeGreaterThan(2.5);
 });
+
+test.describe('phones', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  test('3D waits for the first interaction, then loads', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForTimeout(2500);
+    await expect(page.locator('canvas#neural')).toHaveCount(0);
+    await page.mouse.wheel(0, 400);
+    await page.evaluate(() => window.scrollBy(0, 300));
+    await expect(page.locator('canvas#neural')).toBeAttached({ timeout: 10_000 });
+    expect(await page.evaluate(() => (window as any).__neural.tier)).toBe('low');
+  });
+});
