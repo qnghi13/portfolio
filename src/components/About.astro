@@ -1,0 +1,24 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { t, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<section id="about" class="relative z-10 px-6 py-28 sm:py-36">
+  <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.2fr_.8fr] lg:items-start">
+    <div>
+      <SectionHeading eyebrow={t(locale, 'about.eyebrow')} title={t(locale, 'about.title')} />
+      <p class="mt-6 text-base leading-relaxed text-slate-300 text-pretty sm:text-lg" data-reveal>{t(locale, 'about.bio')}</p>
+    </div>
+    <div class="glass rounded-3xl p-7" data-reveal>
+      <p class="eyebrow">{t(locale, 'about.education')}</p>
+      <h3 class="mt-4 text-lg font-semibold text-white">{t(locale, 'about.school')}</h3>
+      <p class="mt-1 text-sm text-muted">{t(locale, 'about.major')}</p>
+      <p class="mt-1 font-mono text-xs text-muted">{t(locale, 'about.years')}</p>
+      <div class="mt-6 grid grid-cols-2 gap-3">
+        <div class="rounded-2xl border border-line p-4"><p class="font-mono text-2xl font-semibold text-gradient">8.9</p><p class="mt-1 text-xs text-muted">{t(locale, 'about.gpa')}</p></div>
+        <div class="rounded-2xl border border-line p-4"><p class="font-mono text-2xl font-semibold text-gradient">810</p><p class="mt-1 text-xs text-muted">{t(locale, 'about.language')}</p></div>
+      </div>
+    </div>
+  </div>
+</section>

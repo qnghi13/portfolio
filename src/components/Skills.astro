@@ -1,0 +1,31 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { SKILL_GROUPS } from '../data/skills';
+import { t, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<section id="skills" data-morph="graph" class="relative z-10 px-6 py-28 sm:py-36">
+  <div class="mx-auto max-w-6xl">
+    <SectionHeading eyebrow={t(locale, 'skills.eyebrow')} title={t(locale, 'skills.title')} />
+    <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+      {SKILL_GROUPS.map((g, i) => (
+        <div data-skill-group={g.id} data-reveal class:list={['glass relative overflow-hidden rounded-3xl p-6', i < 2 ? 'lg:col-span-3' : 'lg:col-span-2']}>
+          <div class="flex items-center gap-3">
+            <span class="node" aria-hidden="true"></span>
+            <h3 class="font-semibold text-white">{t(locale, `skills.${g.id}`)}</h3>
+          </div>
+          <ul class="relative mt-5 flex flex-wrap gap-2">
+            {g.items.map((s) => <li class="skill">{s}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .node { width: 10px; height: 10px; border-radius: 999px; background: var(--color-cyan); box-shadow: 0 0 0 4px rgb(34 211 238 / .15), 0 0 18px rgb(34 211 238 / .8); }
+  .skill { position: relative; padding: .45rem .8rem .45rem 1.45rem; border-radius: 999px; font-size: .85rem; color: #e2e8f0; border: 1px solid var(--color-line); background: rgb(255 255 255 / .025); transition: border-color .2s, background .2s, transform .2s; }
+  .skill::before { content: ''; position: absolute; left: .7rem; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 999px; background: var(--color-violet); box-shadow: 0 0 10px var(--color-violet); }
+  .skill:hover { border-color: rgb(167 139 250 / .5); background: rgb(167 139 250 / .08); transform: translateY(-2px); }
+</style>

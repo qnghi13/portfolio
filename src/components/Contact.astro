@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../config/site';
+import { t, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<section id="contact" data-morph="point" class="relative z-10 px-6 pt-28 pb-32 sm:pt-40 sm:pb-44">
+  <div class="mx-auto max-w-4xl text-center" data-reveal>
+    <p class="eyebrow">{t(locale, 'contact.eyebrow')}</p>
+    <h2 class="mt-4 text-4xl font-extrabold tracking-tight text-white text-balance sm:text-6xl">{t(locale, 'contact.title')}</h2>
+    <p class="mx-auto mt-5 max-w-xl text-muted text-pretty sm:text-lg">{t(locale, 'contact.lead')}</p>
+    <a href={`mailto:${SITE.email}`} class="btn btn-primary mt-10 max-w-full !text-base sm:!text-lg"><Icon name="mail" /> <span class="truncate">{SITE.email}</span></a>
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <a href={SITE.linkedin} target="_blank" rel="noopener" class="btn btn-ghost"><Icon name="linkedin" /> LinkedIn</a>
+      <a href={SITE.github} target="_blank" rel="noopener" class="btn btn-ghost"><Icon name="github" /> GitHub</a>
+      <a href={SITE.cvPath} download="CV-PhanHoangQuangNghi.pdf" class="btn btn-ghost"><Icon name="download" /> {t(locale, 'nav.cv')}</a>
+    </div>
+  </div>
+</section>
