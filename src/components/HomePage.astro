@@ -21,3 +21,8 @@ const { locale } = Astro.props;
   <Contact locale={locale} />
   <NeuralCanvas />
 </BaseLayout>
+<script>
+  import 'lenis/dist/lenis.css';
+  import { initMotion } from '../scripts/motion';
+  initMotion({ reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches });
+</script>

@@ -84,3 +84,9 @@
 @layer components {
   .nav-solid { background: rgb(8 10 22 / 0.72); }
 }
+
+@layer components {
+  .js-motion [data-reveal] { opacity: 0; transform: translateY(28px); filter: blur(4px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1), filter .9s; }
+  .js-motion [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
+  .js-motion [data-tilt][data-reveal].is-in { transition: opacity .9s, filter .9s, transform .25s ease, border-color .3s; }
+}

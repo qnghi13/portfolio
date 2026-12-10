@@ -19,9 +19,14 @@ for (const [path, lang] of [['/', 'en'], ['/vi/', 'vi']] as const) {
     });
 
     test('metric strip shows CV numbers', async ({ page }) => {
-      await page.goto(path);
+      const res = await page.goto(path);
+      // final values are in the HTML itself (no-JS, crawlers)
+      const html = await res!.text();
+      for (const v of ['data-count-to="8.9"', 'data-count-to="36"', 'data-count-to="0.002"', 'data-count-to="0.854"', 'data-count-to="810"'])
+        expect(html).toContain(v);
       const strip = page.locator('[data-metrics]');
-      for (const v of ['8.9', '+36%', '$0.002', '0.854', '810']) await expect(strip).toContainText(v);
+      await strip.scrollIntoViewIfNeeded();
+      for (const v of ['8.9', '+36%', '$0.002', '0.854', '810']) await expect(strip).toContainText(v, { timeout: 3000 });
     });
 
     test('four project cards, DA-Agent first and featured, VietNorm in progress', async ({ page }) => {
