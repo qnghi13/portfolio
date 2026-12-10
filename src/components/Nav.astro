@@ -7,7 +7,7 @@ const home = localizePath('/', locale);
 const links = ['projects', 'skills', 'about', 'contact'].map((id) => ({ href: `${home}#${id}`, label: t(locale, `nav.${id}`) }));
 ---
 <header class="fixed inset-x-0 top-0 z-50">
-  <nav class="glass mx-auto mt-3 flex max-w-6xl items-center justify-between gap-4 rounded-full px-4 py-2.5 sm:px-5 w-[calc(100%-1.5rem)]" aria-label="Main">
+  <nav class="glass nav-solid mx-auto mt-3 flex max-w-6xl items-center justify-between gap-4 rounded-full px-4 py-2.5 sm:px-5 w-[calc(100%-1.5rem)]" aria-label="Main">
     <a href={home} class="font-extrabold tracking-tight text-lg text-white" aria-label={SITE.name}>QN<span class="text-cyan">.</span></a>
     <ul class="hidden items-center gap-7 text-sm text-slate-300 md:flex">
       {links.map((l) => <li><a href={l.href} class="transition-colors hover:text-white">{l.label}</a></li>)}
@@ -20,7 +20,7 @@ const links = ['projects', 'skills', 'about', 'contact'].map((id) => ({ href: `$
       </button>
     </div>
   </nav>
-  <div id="mobile-menu" hidden class="glass mx-auto mt-2 w-[calc(100%-1.5rem)] max-w-6xl rounded-3xl p-4 md:hidden">
+  <div id="mobile-menu" hidden class="glass nav-solid mx-auto mt-2 w-[calc(100%-1.5rem)] max-w-6xl rounded-3xl p-4 md:hidden">
     <ul class="flex flex-col gap-1 text-base">
       {links.map((l) => <li><a href={l.href} class="block rounded-xl px-3 py-2.5 hover:bg-white/5">{l.label}</a></li>)}
       <li><a href={SITE.cvPath} download="CV-PhanHoangQuangNghi.pdf" class="btn btn-primary mt-2 w-full justify-center">{t(locale, 'nav.cv')}</a></li>

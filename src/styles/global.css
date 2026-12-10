@@ -80,3 +80,7 @@
   .prose-dark em { color: #e2e8f0; }
   .prose-dark code { font-family: var(--font-mono); font-size: .9em; color: var(--color-cyan); }
 }
+
+@layer components {
+  .nav-solid { background: rgb(8 10 22 / 0.72); }
+}

@@ -1,0 +1,87 @@
+---
+// Mounts the WebGL neural network after the page has loaded. Renders nothing server-side.
+---
+<script>
+  import { detectTier } from '../scripts/three/capabilities';
+
+  function hasWebGL() {
+    try {
+      const c = document.createElement('canvas');
+      return !!(c.getContext('webgl2') || c.getContext('webgl'));
+    } catch {
+      return false;
+    }
+  }
+
+  const tier = detectTier({
+    webgl: hasWebGL(),
+    reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    isMobile: matchMedia('(pointer: coarse)').matches || innerWidth < 768,
+    cores: navigator.hardwareConcurrency || 4,
+  });
+  const api: Record<string, unknown> = { tier, ready: false, frames: () => 0, state: () => ({ index: 0, t: 0 }) };
+  (window as any).__neural = api;
+
+  async function start() {
+    const [{ initNeuralScene }, { gsap }, { ScrollTrigger }] = await Promise.all([
+      import('../scripts/three/scene'),
+      import('gsap'),
+      import('gsap/ScrollTrigger'),
+    ]);
+    const canvas = document.createElement('canvas');
+    canvas.id = 'neural';
+    canvas.setAttribute('aria-hidden', 'true');
+    const wrap = document.createElement('div');
+    wrap.className = 'neural-wrap';
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.append(canvas);
+    document.body.prepend(wrap);
+    const scene = initNeuralScene(canvas, tier);
+    if (!scene) {
+      wrap.remove();
+      return;
+    }
+    document.documentElement.classList.add('has-webgl');
+    requestAnimationFrame(() => wrap.classList.add('is-on'));
+    Object.assign(api, { frames: scene.frames, state: scene.state });
+
+    if (tier !== 'static') {
+      gsap.registerPlugin(ScrollTrigger);
+      const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-morph]'));
+      sections.slice(1).forEach((sec, i) => {
+        ScrollTrigger.create({
+          trigger: sec,
+          start: 'top bottom',
+          end: 'top 30%',
+          scrub: true,
+          onUpdate: (self) => scene.setMorph(i, self.progress),
+          onLeave: () => scene.setMorph(i, 1),
+          onLeaveBack: () => scene.setMorph(i, 0),
+        });
+      });
+      // Dim behind reading sections, brighten again for the contact finale.
+      const hero = document.getElementById('hero');
+      const contact = document.getElementById('contact');
+      if (hero) gsap.fromTo(canvas, { opacity: 1 }, { opacity: 0.35, ease: 'none', scrollTrigger: { trigger: hero, start: 'center top', end: 'bottom top', scrub: true } });
+      if (contact) gsap.fromTo(canvas, { opacity: 0.35 }, { opacity: 0.9, ease: 'none', immediateRender: false, scrollTrigger: { trigger: contact, start: 'top bottom', end: 'top 30%', scrub: true } });
+      window.addEventListener('pointermove', (e) => {
+        scene.setPointer((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+      }, { passive: true });
+      ScrollTrigger.refresh();
+    }
+    api.ready = true;
+  }
+
+  if (tier !== 'off') {
+    const idle = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
+    const go = () => idle(() => void start().catch(() => document.getElementById('neural')?.remove()));
+    if (document.readyState === 'complete') go();
+    else addEventListener('load', go, { once: true });
+  }
+</script>
+<style is:global>
+  .neural-wrap { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; }
+  .neural-wrap.is-on { opacity: 1; }
+  .neural-wrap canvas { display: block; width: 100%; height: 100%; }
+  .has-webgl .hero-visual svg { opacity: 0; transition: opacity .8s; }
+</style>
