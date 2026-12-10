@@ -4,25 +4,32 @@
 <script>
   import { detectTier } from '../scripts/three/capabilities';
 
+  // Probing creates a GL context (~150 ms of main thread), so it runs only when the scene starts,
+  // and the probe context is released right away.
   function hasWebGL() {
     try {
       const c = document.createElement('canvas');
-      return !!(c.getContext('webgl2') || c.getContext('webgl'));
+      const gl = (c.getContext('webgl2') || c.getContext('webgl')) as WebGLRenderingContext | null;
+      gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      return !!gl;
     } catch {
       return false;
     }
   }
 
-  const tier = detectTier({
-    webgl: hasWebGL(),
-    reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
-    isMobile: matchMedia('(pointer: coarse)').matches || innerWidth < 768,
-    cores: navigator.hardwareConcurrency || 4,
-  });
-  const api: Record<string, unknown> = { tier, ready: false, frames: () => 0, state: () => ({ index: 0, t: 0 }) };
+  const isPhone = matchMedia('(pointer: coarse)').matches || innerWidth < 768;
+  const api: Record<string, unknown> = { tier: null, ready: false, frames: () => 0, state: () => ({ index: 0, t: 0 }) };
   (window as any).__neural = api;
 
   async function start() {
+    const tier = detectTier({
+      webgl: hasWebGL(),
+      reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      isMobile: isPhone,
+      cores: navigator.hardwareConcurrency || 4,
+    });
+    api.tier = tier;
+    if (tier === 'off') return;
     const [{ initNeuralScene }, { gsap }, { ScrollTrigger }] = await Promise.all([
       import('../scripts/three/scene'),
       import('gsap'),
@@ -77,8 +84,7 @@
     api.ready = true;
   }
 
-  if (tier !== 'off') {
-    const isPhone = matchMedia('(pointer: coarse)').matches || innerWidth < 768;
+  {
     const idle = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
     let started = false;
     const go = () => {

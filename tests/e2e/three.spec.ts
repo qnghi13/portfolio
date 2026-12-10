@@ -68,4 +68,19 @@ test.describe('phones', () => {
     await expect(page.locator('canvas#neural')).toBeAttached({ timeout: 10_000 });
     expect(await page.evaluate(() => (window as any).__neural.tier)).toBe('low');
   });
+
+  test('no WebGL context is created before the first interaction', async ({ page }) => {
+    await page.addInitScript(() => {
+      (window as any).__glCalls = 0;
+      const orig = HTMLCanvasElement.prototype.getContext;
+      // @ts-expect-error test override
+      HTMLCanvasElement.prototype.getContext = function (type: string, ...rest: unknown[]) {
+        if (/webgl/.test(type)) (window as any).__glCalls++;
+        return orig.call(this, type, ...rest);
+      };
+    });
+    await page.goto('/');
+    await page.waitForTimeout(2000);
+    expect(await page.evaluate(() => (window as any).__glCalls)).toBe(0);
+  });
 });
