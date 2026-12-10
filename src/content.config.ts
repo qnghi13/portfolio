@@ -1,0 +1,35 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      slug: z.enum(['da-agent', 'legal-rag', 'fall-detection', 'vietnorm']),
+      lang: z.enum(['en', 'vi']),
+      order: z.number(),
+      featured: z.boolean().default(false),
+      status: z.enum(['done', 'in-progress']),
+      summary: z.string(),
+      metrics: z.array(z.object({ label: z.string(), value: z.string() })),
+      tech: z.array(z.string()),
+      github: z.string().url(),
+      images: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      video: z.boolean().default(false),
+      chart: z
+        .array(
+          z.object({
+            model: z.string(),
+            params: z.string(),
+            latencyMs: z.number(),
+            map50: z.number(),
+            fallRecall: z.number(),
+          }),
+        )
+        .optional(),
+    }),
+});
+
+export const collections = { projects };
