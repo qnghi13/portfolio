@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import HeroVisual from './HeroVisual.astro';
+import { SITE } from '../config/site';
+import { localizePath, t, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<section id="hero" data-morph="network" class="relative flex min-h-[100svh] items-center overflow-hidden pt-28 pb-16">
+  <div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 lg:grid-cols-[1.15fr_.85fr]">
+    <div class="relative z-10">
+      <p class="hero-in inline-flex items-center gap-2 rounded-full border border-line bg-white/[.03] px-3 py-1.5 text-xs text-slate-300">
+        <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span></span>
+        {t(locale, 'hero.available')}
+      </p>
+      <p class="hero-in mt-7 text-lg text-muted">{t(locale, 'hero.greeting')}</p>
+      <h1 class="hero-rise mt-1 text-[2.6rem] leading-[1.05] font-extrabold tracking-tight text-white sm:text-7xl">
+        Phan Hoàng{" "}<br /><span class="text-gradient">Quang Nghị</span>
+      </h1>
+      <p class="hero-in mt-5 font-mono text-sm tracking-[0.2em] text-cyan uppercase">{SITE.role}</p>
+      <p class="hero-rise mt-6 max-w-xl text-xl font-medium text-slate-100 text-balance sm:text-2xl">{t(locale, 'hero.tagline')}</p>
+      <p class="hero-in mt-4 max-w-xl text-base text-muted text-pretty">{t(locale, 'hero.sub')}</p>
+      <div class="hero-in mt-9 flex flex-wrap items-center gap-3">
+        <a href={`${localizePath('/', locale)}#projects`} class="btn btn-primary">{t(locale, 'hero.ctaProjects')} <Icon name="arrow" size={16} /></a>
+        <a href={SITE.cvPath} download="CV-PhanHoangQuangNghi.pdf" class="btn btn-ghost"><Icon name="download" size={16} /> {t(locale, 'hero.ctaCv')}</a>
+        <a href={SITE.github} target="_blank" rel="noopener" class="btn btn-ghost !px-3" aria-label="GitHub"><Icon name="github" /></a>
+        <a href={SITE.linkedin} target="_blank" rel="noopener" class="btn btn-ghost !px-3" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+      </div>
+    </div>
+    <div class="relative hidden lg:block"><HeroVisual /></div>
+  </div>
+  <div class="absolute inset-x-0 bottom-6 hidden justify-center sm:flex" aria-hidden="true">
+    <div class="h-10 w-6 rounded-full border border-line p-1"><div class="scroll-dot mx-auto h-2 w-1 rounded-full bg-cyan"></div></div>
+  </div>
+</section>
+<style>
+  .scroll-dot { animation: scroll-dot 1.8s ease-in-out infinite; }
+  @keyframes scroll-dot { 0% { transform: translateY(0); opacity: 1 } 80% { transform: translateY(16px); opacity: 0 } 100% { opacity: 0 } }
+  .hero-in { animation: hero-in .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-in:nth-child(2) { animation-delay: .05s } .hero-in:nth-child(3) { animation-delay: .12s } .hero-in:nth-child(4) { animation-delay: .2s }
+  .hero-in:nth-child(5) { animation-delay: .28s } .hero-in:nth-child(6) { animation-delay: .34s } .hero-in:nth-child(7) { animation-delay: .4s }
+  /* LCP candidates: move only, never start invisible */
+  .hero-rise { animation: hero-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes hero-rise { from { transform: translateY(14px) } to { transform: none } }
+  @keyframes hero-in { from { opacity: 0; transform: translateY(18px); filter: blur(6px) } to { opacity: 1; transform: none; filter: none } }
+</style>

@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { localizePath, t, type Locale } from '../i18n';
+interface Props { project: CollectionEntry<'projects'>; locale: Locale; index: number }
+const { project, locale, index } = Astro.props;
+const d = project.data;
+const href = localizePath(`/projects/${d.slug}/`, locale);
+const cover = d.featured ? d.images[0] : undefined;
+---
+<article
+  data-project-card
+  data-slug={d.slug}
+  data-featured={String(d.featured)}
+  data-tilt
+  data-reveal
+  class:list={['card group relative flex flex-col overflow-hidden rounded-3xl glass', d.featured && 'md:col-span-2 lg:col-span-3', !d.featured && d.order === 4 && 'md:col-span-2 lg:col-span-1']}
+>
+  <div class="card-glow pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true"></div>
+  <div class:list={['relative flex h-full flex-col', d.featured && 'lg:grid lg:grid-cols-[1fr_1.05fr] lg:gap-8']}>
+    <div class="flex flex-col p-6 sm:p-8">
+      <div class="flex items-center justify-between gap-3">
+        <span class="font-mono text-xs text-muted">{String(index + 1).padStart(2, '0')}</span>
+        {d.featured && <span class="tag !border-cyan/40 !text-cyan">{t(locale, 'projects.featured')}</span>}
+        {d.status === 'in-progress' && <span class="tag !border-amber-300/40 !text-amber-200">{t(locale, 'status.in-progress')}</span>}
+      </div>
+      <h3 class="mt-4 text-xl font-bold text-white text-balance sm:text-2xl">{d.title}</h3>
+      <p class="mt-3 text-sm leading-relaxed text-muted text-pretty sm:text-base">{d.summary}</p>
+      {d.metrics.length > 0 && (
+        <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {d.metrics.slice(0, d.featured ? 3 : 2).map((m) => (
+            <div class="rounded-2xl border border-line bg-white/[.02] p-3">
+              <dt class="sr-only">{m.label}</dt>
+              <dd class="font-mono text-lg font-semibold text-white">{m.value}</dd>
+              <dd class="mt-1 text-[0.72rem] leading-snug text-muted">{m.label}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <ul class="mt-6 flex flex-wrap gap-2" aria-label="Tech">
+        {d.tech.slice(0, 6).map((x) => <li class="tag">{x}</li>)}
+      </ul>
+      <div class="mt-auto flex flex-wrap items-center gap-3 pt-7">
+        <a href={href} class="btn btn-ghost !py-2 !text-sm">{t(locale, 'projects.detail')} <Icon name="arrow" size={15} /></a>
+        <a href={d.github} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm text-muted hover:text-white"><Icon name="github" size={16} /> {t(locale, 'projects.github')}</a>
+      </div>
+    </div>
+    {cover && (
+      <a href={href} data-cover class="relative block overflow-hidden lg:my-8 lg:mr-8 lg:rounded-2xl border-t border-line lg:border" tabindex="-1" aria-hidden="true">
+        <Image src={cover.src} alt="" widths={[480, 760, 1100]} sizes="(min-width: 1024px) 560px, 100vw" class="h-full w-full object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.03]" />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"></div>
+      </a>
+    )}
+  </div>
+</article>
+<style>
+  .card { transform-style: preserve-3d; will-change: transform; transition: transform .25s ease, border-color .3s; }
+  .card:hover { border-color: rgb(34 211 238 / 0.35); }
+  .card-glow { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(34 211 238 / 0.12), transparent 45%); }
+</style>

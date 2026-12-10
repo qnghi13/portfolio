@@ -1,0 +1,22 @@
+---
+import { t, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const items = [
+  { pre: '', to: '8.9', dec: 1, post: '/10', label: t(locale, 'metrics.gpa') },
+  { pre: '+', to: '36', dec: 0, post: '%', label: t(locale, 'metrics.baseline') },
+  { pre: '$', to: '0.002', dec: 3, post: '', label: t(locale, 'metrics.cost') },
+  { pre: '', to: '0.854', dec: 3, post: '', label: t(locale, 'metrics.map') },
+  { pre: '', to: '810', dec: 0, post: '', label: t(locale, 'metrics.toeic') },
+];
+---
+<section class="relative z-10 px-6" aria-label="Highlights">
+  <ul data-metrics class="glass mx-auto grid max-w-6xl grid-cols-2 gap-px overflow-hidden rounded-3xl bg-line md:grid-cols-5">
+    {items.map((m, i) => (
+      <li class:list={['bg-ink/80 p-5 sm:p-6', i === items.length - 1 && 'col-span-2 md:col-span-1']} data-reveal>
+        <p class="font-mono text-2xl font-semibold text-white sm:text-3xl">{m.pre}<span data-count-to={m.to} data-decimals={m.dec}>{m.to}</span>{m.post}</p>
+        <p class="mt-2 text-xs leading-relaxed text-muted sm:text-sm">{m.label}</p>
+      </li>
+    ))}
+  </ul>
+</section>

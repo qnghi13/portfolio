@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './Hero.astro';
+import MetricStrip from './MetricStrip.astro';
+import Projects from './Projects.astro';
+import Skills from './Skills.astro';
+import About from './About.astro';
+import Contact from './Contact.astro';
+import NeuralCanvas from './NeuralCanvas.astro';
+import { t, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<BaseLayout title={t(locale, 'meta.title')} description={t(locale, 'meta.description')}>
+  <div class="bg-aurora fixed inset-0 -z-10" aria-hidden="true"></div>
+  <Hero locale={locale} />
+  <MetricStrip locale={locale} />
+  <Projects locale={locale} />
+  <Skills locale={locale} />
+  <About locale={locale} />
+  <Contact locale={locale} />
+  <NeuralCanvas />
+</BaseLayout>
+<script>
+  import 'lenis/dist/lenis.css';
+  import { initMotion } from '../scripts/motion';
+  initMotion({ reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches });
+</script>

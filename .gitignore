@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-yt/
 .astro/
 .superpowers/
 .vercel/

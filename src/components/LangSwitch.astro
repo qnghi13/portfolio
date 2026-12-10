@@ -1,0 +1,24 @@
+---
+import { getLocale, switchLocalePath, t } from '../i18n';
+const locale = getLocale(Astro.url);
+// The 404 page has no translated twin: send both languages home.
+const path = /^\/404\/?$/.test(Astro.url.pathname) ? '/' : Astro.url.pathname;
+const items = [
+  { code: 'en', label: 'EN', href: switchLocalePath(path, 'en') },
+  { code: 'vi', label: 'VI', href: switchLocalePath(path, 'vi') },
+] as const;
+---
+<div class="flex items-center rounded-full border border-line p-0.5 font-mono text-xs" role="group" aria-label={t(locale, 'lang.switch')}>
+  {items.map((i) => (
+    <a
+      href={i.href}
+      hreflang={i.code}
+      lang={i.code}
+      aria-current={i.code === locale ? 'page' : undefined}
+      class:list={[
+        'rounded-full px-2.5 py-1 transition-colors',
+        i.code === locale ? 'bg-white/10 text-white' : 'text-muted hover:text-white',
+      ]}
+    >{i.label}</a>
+  ))}
+</div>
