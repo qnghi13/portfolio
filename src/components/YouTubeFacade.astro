@@ -4,7 +4,8 @@ interface Props { id: string; title: string; playLabel: string }
 const { id, title, playLabel } = Astro.props;
 ---
 <div data-youtube={id} data-title={title} class="yt group relative aspect-video overflow-hidden rounded-3xl border border-line bg-ink-2">
-  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" class="h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-[1.02] group-hover:opacity-100" />
+  <!-- 1280x720 thumbnail; videos without one fall back to the 480x360 frame -->
+  <img src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`} onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'`} width="1280" height="720" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-[1.02] group-hover:opacity-100" />
   <button type="button" class="absolute inset-0 grid place-items-center" aria-label={playLabel}>
     <span class="grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-cyan to-violet text-ink shadow-[0_0_60px_rgb(34_211_238/.6)] transition-transform group-hover:scale-110">
       <Icon name="play" size={30} />

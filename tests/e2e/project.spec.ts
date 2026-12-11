@@ -24,6 +24,8 @@ for (const [prefix, lang, heads] of [
     // The demo video is a facade: thumbnail only, no YouTube player until the visitor clicks play.
     await expect(page.locator('[data-youtube="OJlKiuU8PiM"]')).toHaveCount(1);
     await expect(page.locator('iframe')).toHaveCount(0);
+    const html = await (await page.request.get(`${prefix}/projects/da-agent/`)).text();
+    expect(html).toContain('i.ytimg.com/vi/OJlKiuU8PiM/maxresdefault.jpg');
     expect(requests.filter((u) => /youtube(-nocookie)?\.com/.test(u))).toEqual([]);
     await expect(page.locator('canvas')).toHaveCount(0);
   });
