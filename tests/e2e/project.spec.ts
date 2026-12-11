@@ -21,9 +21,10 @@ for (const [prefix, lang, heads] of [
     await expect(imgs).toHaveCount(3);
     for (const alt of await imgs.evaluateAll((els) => els.map((e) => e.getAttribute('alt') ?? '')))
       expect(alt.length).toBeGreaterThan(10);
-    // youtubeDemoId is null in the default build
-    await expect(page.locator('[data-youtube]')).toHaveCount(0);
-    expect(requests.some((u) => /youtube|ytimg/.test(u))).toBe(false);
+    // The demo video is a facade: thumbnail only, no YouTube player until the visitor clicks play.
+    await expect(page.locator('[data-youtube="OJlKiuU8PiM"]')).toHaveCount(1);
+    await expect(page.locator('iframe')).toHaveCount(0);
+    expect(requests.filter((u) => /youtube(-nocookie)?\.com/.test(u))).toEqual([]);
     await expect(page.locator('canvas')).toHaveCount(0);
   });
 }
