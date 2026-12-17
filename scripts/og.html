@@ -14,8 +14,7 @@
   .g { background: linear-gradient(100deg,#22d3ee,#a78bfa 55%,#f472b6); -webkit-background-clip: text; color: transparent; }
   p { font-weight: 500; font-size: 28px; color: #cbd5e1; margin-top: 28px; line-height: 1.35; }
   .url { position: absolute; left: 80px; bottom: 48px; font-family: JBM; font-size: 22px; color: #94a3b8; }
-  .photo { position: absolute; right: 10px; bottom: 0; height: 540px; }
-  .glow { position: absolute; right: 70px; bottom: 40px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(167,139,250,.35), rgba(34,211,238,.10) 55%, transparent 70%); }
+  svg { position: absolute; right: 40px; top: 65px; width: 500px; height: 500px; }
 </style></head>
 <body>
   <div class="wrap">
@@ -24,6 +23,13 @@
     <p>Reliable LLM applications,<br />from data to deployment.</p>
   </div>
   <div class="url">qnghi13.cv</div>
-  <div class="glow"></div>
-  <img class="photo" src="../src/assets/profile/portrait.png" alt="" />
+  <svg id="net" viewBox="0 0 500 500"></svg>
+  <script>
+    const layers = [3, 5, 7, 5, 3], svg = document.getElementById('net'), nodes = [];
+    layers.forEach((n, l) => { for (let i = 0; i < n; i++) nodes.push({ l, x: 50 + l * 100, y: 250 + (i - (n - 1) / 2) * 62 }); });
+    let html = '<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><filter id="b" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter></defs>';
+    for (const a of nodes) for (const b of nodes) if (b.l === a.l + 1) html += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="url(#g)" stroke-opacity=".22"/>`;
+    for (const n of nodes) html += `<circle cx="${n.x}" cy="${n.y}" r="12" fill="#a78bfa" opacity=".5" filter="url(#b)"/><circle cx="${n.x}" cy="${n.y}" r="6" fill="url(#g)"/>`;
+    svg.innerHTML = html;
+  </script>
 </body></html>

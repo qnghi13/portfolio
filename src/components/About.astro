@@ -1,8 +1,5 @@
 ---
-import { Image } from 'astro:assets';
 import SectionHeading from './SectionHeading.astro';
-import portrait from '../assets/profile/portrait.png';
-import { SITE } from '../config/site';
 import { t, type Locale } from '../i18n';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -13,10 +10,6 @@ const { locale } = Astro.props;
       <SectionHeading eyebrow={t(locale, 'about.eyebrow')} title={t(locale, 'about.title')} />
       <p class="mt-6 text-base leading-relaxed text-slate-300 text-pretty sm:text-lg" data-reveal>{t(locale, 'about.bio')}</p>
     </div>
-    <div class="grid gap-5">
-    <figure data-portrait data-reveal class="portrait glass relative mx-auto w-full max-w-sm overflow-hidden rounded-3xl lg:max-w-none">
-      <Image src={portrait} alt={`${SITE.name}`} widths={[360, 540, 720, 900]} sizes="(min-width: 1024px) 420px, (min-width: 640px) 384px, 90vw" class="relative block w-full" />
-    </figure>
     <div class="glass rounded-3xl p-7" data-reveal>
       <p class="eyebrow">{t(locale, 'about.education')}</p>
       <h3 class="mt-4 text-lg font-semibold text-white">{t(locale, 'about.school')}</h3>
@@ -27,11 +20,5 @@ const { locale } = Astro.props;
         <div class="rounded-2xl border border-line p-4"><p class="font-mono text-2xl font-semibold text-gradient">810</p><p class="mt-1 text-xs text-muted">{t(locale, 'about.language')}</p></div>
       </div>
     </div>
-    </div>
   </div>
 </section>
-<style>
-  /* the cut-out photo sits on the site's own glow instead of a studio backdrop */
-  .portrait { background: radial-gradient(70% 65% at 50% 38%, rgb(167 139 250 / .38), transparent 70%), radial-gradient(60% 50% at 15% 100%, rgb(34 211 238 / .25), transparent 70%), rgb(255 255 255 / .02); }
-  .portrait::after { content: ''; position: absolute; inset: auto 0 0 0; height: 18%; background: linear-gradient(to top, var(--color-ink), transparent); pointer-events: none; }
-</style>
