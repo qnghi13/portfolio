@@ -46,6 +46,22 @@ for (const [path, lang] of [['/', 'en'], ['/vi/', 'vi']] as const) {
       await expect(cards.first().locator(`a.btn[href="${prefix}/projects/da-agent/"]`)).toBeVisible();
     });
 
+    test('portrait in About and a small avatar in the hero', async ({ page }) => {
+      await page.goto(path);
+      const portrait = page.locator('#about [data-portrait] img');
+      await portrait.scrollIntoViewIfNeeded();
+      await expect(portrait).toBeVisible();
+      await expect(portrait).toHaveAttribute('alt', /Phan Hoàng Quang Nghị/);
+      await expect(portrait).toHaveAttribute('src', /\.webp/);
+      await expect.poll(() => portrait.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+      await page.evaluate(() => scrollTo(0, 0));
+      const avatar = page.locator('#hero [data-avatar] img');
+      await expect(avatar).toBeVisible();
+      await expect.poll(() => avatar.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+      const box = await avatar.boundingBox();
+      expect(box!.width).toBeLessThanOrEqual(64);
+    });
+
     test('about text matches the new CV', async ({ page }) => {
       await page.goto(path);
       await expect(page.locator('#about')).toContainText('VietNorm');

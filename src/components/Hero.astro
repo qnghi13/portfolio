@@ -1,6 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import HeroVisual from './HeroVisual.astro';
+import { Image } from 'astro:assets';
+import avatar from '../assets/profile/avatar.png';
 import { SITE } from '../config/site';
 import { localizePath, t, type Locale } from '../i18n';
 interface Props { locale: Locale }
@@ -13,7 +15,10 @@ const { locale } = Astro.props;
         <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span></span>
         {t(locale, 'hero.available')}
       </p>
-      <p class="hero-in mt-7 text-lg text-muted">{t(locale, 'hero.greeting')}</p>
+      <p class="hero-in mt-7 flex items-center gap-3 text-lg text-muted">
+        <span data-avatar class="avatar" aria-hidden="true"><Image src={avatar} alt="" width={56} height={56} densities={[1, 2]} loading="eager" class="h-14 w-14 rounded-full" /></span>
+        {t(locale, 'hero.greeting')}
+      </p>
       <h1 class="hero-rise mt-1 text-[2.6rem] leading-[1.05] font-extrabold tracking-tight text-white sm:text-7xl">
         Phan Hoàng{" "}<br /><span class="text-gradient">Quang Nghị</span>
       </h1>
@@ -36,6 +41,8 @@ const { locale } = Astro.props;
   </div>
 </section>
 <style>
+  .avatar { display: inline-flex; border-radius: 999px; padding: 2px; background: linear-gradient(135deg, var(--color-cyan), var(--color-violet)); box-shadow: 0 0 24px rgb(167 139 250 / .35); }
+  .avatar :global(img) { background: radial-gradient(circle at 50% 35%, #3b2f6b, #0b0d1f 75%); }
   .scroll-dot { animation: scroll-dot 1.8s ease-in-out infinite; }
   @keyframes scroll-dot { 0% { transform: translateY(0); opacity: 1 } 80% { transform: translateY(16px); opacity: 0 } 100% { opacity: 0 } }
   .hero-in { animation: hero-in .9s cubic-bezier(.2,.7,.2,1) both; }
