@@ -12,6 +12,8 @@ metrics:
   - { label: "Recall@10 khi thêm cross-encoder reranker", value: "0.704 → 0.755" }
   - { label: "bài tóm tắt PubMed được đánh chỉ mục (BioASQ 12B)", value: "49,513" }
 tech: [Python, BM25, BGE-M3, FAISS, Cross-encoder reranking, Ragas, LLM APIs]
+images:
+  - { src: "../../../assets/projects/medical-rag/architecture.png", alt: "Kiến trúc Medical RAG: bài tóm tắt PubMed được đánh chỉ mục bằng BM25 và BGE-M3; khi hỏi, hai kết quả tìm kiếm được gộp bằng RRF, top 50 được cross-encoder xếp lại còn 10, rồi Qwen3.6-35B-A3B viết câu trả lời kèm trích dẫn PMID" }
 ---
 
 ## Bài toán
@@ -22,7 +24,8 @@ Câu trả lời y khoa phải dựa trên nghiên cứu, không dựa vào nh�
 
 - Xây dựng trên **BioASQ 12B**: 49.513 bài tóm tắt PubMed (dự án nhóm 4 người).
 - **Truy xuất lai**: tìm theo từ khóa (BM25) và tìm theo ngữ nghĩa (embedding BGE-M3, FAISS), kết hợp bằng Reciprocal Rank Fusion.
-- **Cross-encoder reranker** giữ lại các đoạn liên quan nhất trước khi sinh câu trả lời.
+- **Cross-encoder reranker** (BGE Reranker v2-M3) thu gọn 50 kết quả đã gộp còn 10 kết quả liên quan nhất.
+- **Qwen3.6-35B-A3B** trả lời từ prompt zero-shot dựa trên 10 đoạn đó, và trả về câu trả lời có cấu trúc kèm trích dẫn PubMed (PMID).
 - **Ablation năm giai đoạn** (truy xuất, xếp hạng lại, ngữ cảnh, mô hình sinh, prompt) đo đóng góp của từng thành phần; câu trả lời được đánh giá bằng Ragas.
 
 ## Kết quả

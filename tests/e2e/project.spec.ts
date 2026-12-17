@@ -58,6 +58,9 @@ test('Medical RAG page says it is a team project and shows no GitHub button', as
   await expect(page.locator('article header')).toContainText('Nhóm 4 người');
   await expect(page.locator('article header a[href*="github.com"]')).toHaveCount(0);
   await expect(page.locator('[data-project-metrics]')).toContainText('0.927');
+  const img = page.locator('[data-gallery] img');
+  await expect(img).toHaveCount(1);
+  await expect(img).toHaveAttribute('alt', /BM25.*BGE-M3.*Qwen3\.6-35B-A3B/);
 });
 
 test('language switch on a deep link keeps the project', async ({ page }) => {
