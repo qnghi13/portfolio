@@ -2,7 +2,8 @@
 title: Trợ lý RAG về Luật Lao động Việt Nam
 slug: legal-rag
 lang: vi
-order: 2
+order: 4
+other: true
 status: done
 summary: Chatbot trả lời câu hỏi về Luật Lao động Việt Nam chỉ dựa trên văn bản pháp luật truy xuất được — và trích dẫn chính xác điều, khoản cho mỗi câu trả lời.
 metrics:

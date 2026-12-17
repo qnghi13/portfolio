@@ -2,7 +2,8 @@
 title: Hệ thống phát hiện té ngã thời gian thực
 slug: fall-detection
 lang: vi
-order: 3
+order: 5
+other: true
 status: done
 summary: Phát hiện té ngã từ video trực tiếp theo thời gian thực. Ba mô hình được fine-tune và so sánh; mô hình nhẹ nhất thắng cả về độ chính xác lẫn tốc độ.
 metrics:

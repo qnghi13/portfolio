@@ -13,7 +13,7 @@ metrics:
   - { label: "độ trễ trung vị mỗi câu hỏi", value: "6 s" }
   - { label: "câu đúng nhiều hơn so với text-to-SQL một bước", value: "+36%" }
   - { label: "câu không trả lời ít hơn so với baseline", value: "−69%" }
-  - { label: "Gemma 12B chạy local trên vLLM so với 20B qua API", value: "66% vs 62%" }
+  - { label: "Gemma 4 12B tự triển khai trên vLLM so với 20B qua API", value: "66% vs 65%" }
 tech: [Python, LangGraph, FastAPI, PostgreSQL, DuckDB, Docker, vLLM, OpenTelemetry, Prometheus]
 github: https://github.com/qnghi13/DA-Agent
 video: true
@@ -33,10 +33,10 @@ Dữ liệu kinh doanh hiếm khi sạch. Các cửa hàng nhỏ lưu doanh số
 - Câu hỏi tiếng Việt hoặc tiếng Anh được trả lời bằng SQL chạy trong **container cô lập** (DuckDB), nên mọi con số đều truy ngược được tới câu truy vấn.
 - Câu trả lời được **kiểm tra bằng code thay vì nhờ LLM chấm**; agent từ chối trả lời thay vì đoán.
 - Thiết kế cho vận hành: checkpoint Postgres để worker bị dừng vẫn chạy tiếp mà không lặp bước, ngân sách token và chi phí, circuit breaker, ghi/phát lại lời gọi mô hình, trace OpenTelemetry và cảnh báo SLO bằng Prometheus.
-- Chạy với API có sẵn hoặc **mô hình open-weight tự triển khai**: Gemma 12B phục vụ bằng vLLM trên một RTX 5090 cho môi trường offline.
+- Chạy với API có sẵn hoặc **mô hình open-weight tự triển khai**: Gemma 4 12B phục vụ bằng vLLM trên một RTX 5090 cho môi trường offline.
 
 ## Kết quả
 
 - Đánh giá trên benchmark 3.000 câu hỏi với dữ liệu bán lẻ tiếng Việt lộn xộn. Trên các cửa hàng held-out (chạy một lần): **đúng 60% (90/150)**, **không trả lời 9% (14/150)**, chi phí khoảng **$0.002 và 6 giây (trung vị) mỗi câu** với mô hình open-weight 20B.
 - So với baseline text-to-SQL một bước trên cùng dữ liệu đã làm sạch: **nhiều hơn 36% câu đúng** (102 so với 75 trên 150 câu dev) và **ít hơn 69% câu không trả lời** (13 so với 42).
-- Gemma 12B chạy local bằng vLLM **đạt độ chính xác ngang mô hình 20B qua API** (66% so với 62% trên 150 câu dev) mà không tốn phí API cho mỗi câu hỏi.
+- Gemma 4 12B tự triển khai bằng vLLM **đạt độ chính xác ngang mô hình 20B qua API** chạy cùng ngày (66% so với 65% trên 150 câu dev) mà không tốn phí API cho mỗi câu hỏi.

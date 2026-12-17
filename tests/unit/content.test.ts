@@ -3,7 +3,7 @@ import path from 'node:path';
 import matter from 'gray-matter';
 
 const ROOT = path.resolve(__dirname, '../../src/content/projects');
-const SLUGS = ['da-agent', 'legal-rag', 'fall-detection', 'vietnorm'];
+const SLUGS = ['da-agent', 'vietnorm', 'medical-rag', 'legal-rag', 'fall-detection'];
 const read = (lang: string, slug: string) => {
   const file = path.join(ROOT, lang, `${slug}.md`);
   return { file, ...matter(fs.readFileSync(file, 'utf8')) };
@@ -18,6 +18,8 @@ test('every project exists in en and vi with the same facts', () => {
     expect(vi.metrics.map((m: any) => m.value)).toEqual(en.metrics.map((m: any) => m.value));
     expect(vi.tech).toEqual(en.tech);
     expect(vi.github).toBe(en.github);
+    expect(vi.demo).toBe(en.demo);
+    expect(vi.other).toBe(en.other);
     expect(vi.order).toBe(en.order);
     expect(vi.status).toBe(en.status);
   }
@@ -28,15 +30,31 @@ test('only DA-Agent is featured', () => {
   expect(featured).toEqual(['da-agent']);
 });
 
-test('VietNorm is in progress with no metrics', () => {
+test('main projects follow the CV; older ones are listed as other projects', () => {
+  const byOrder = SLUGS.map((s) => read('en', s).data).sort((a, b) => a.order - b.order);
+  expect(byOrder.filter((d) => !d.other).map((d) => d.slug)).toEqual(['da-agent', 'vietnorm', 'medical-rag']);
+  expect(byOrder.filter((d) => d.other).map((d) => d.slug)).toEqual(['legal-rag', 'fall-detection']);
+  for (const d of byOrder) expect(d.status, d.slug).toBe('done');
+});
+
+test('VietNorm metrics and links come from the CV and README', () => {
   const d = read('en', 'vietnorm').data;
-  expect(d.status).toBe('in-progress');
-  expect(d.metrics).toEqual([]);
+  expect(d.metrics.map((m: any) => m.value)).toEqual(['84%', '19% → 78%', '81%', '5.6 s → 2.8 s']);
+  expect(d.github).toBe('https://github.com/qnghi13/VietNorm');
+  expect(d.demo).toBe('https://huggingface.co/spaces/qnghi13/VietNorm');
+  expect(d.tech).toEqual(['Python', 'PyTorch', 'Hugging Face', 'QLoRA', 'llama.cpp', 'Gradio']);
+});
+
+test('Medical RAG metrics come from the CV; it has no public repo', () => {
+  const d = read('en', 'medical-rag').data;
+  expect(d.metrics.map((m: any) => m.value)).toEqual(['0.927', '0.977', '0.704 → 0.755', '49,513']);
+  expect(d.github).toBeUndefined();
+  expect(d.tech).toEqual(['Python', 'BM25', 'BGE-M3', 'FAISS', 'Cross-encoder reranking', 'Ragas', 'LLM APIs']);
 });
 
 test('DA-Agent metrics come from the CV', () => {
   const values = read('en', 'da-agent').data.metrics.map((m: any) => m.value);
-  expect(values).toEqual(['60%', '9%', '~$0.002', '6 s', '+36%', '−69%', '66% vs 62%']);
+  expect(values).toEqual(['60%', '9%', '~$0.002', '6 s', '+36%', '−69%', '66% vs 65%']);
 });
 
 test('fall detection chart rows match the README table', () => {

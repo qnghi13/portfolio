@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const DA_METRICS = ['60%', '9%', '~$0.002', '6 s', '+36%', '−69%', '66% vs 62%'];
+const DA_METRICS = ['60%', '9%', '~$0.002', '6 s', '+36%', '−69%', '66% vs 65%'];
 
 for (const [prefix, lang, heads] of [
   ['', 'en', ['Problem', 'Approach', 'Results']],
@@ -41,6 +41,23 @@ test('fall detection shows the model comparison chart', async ({ page }) => {
   await expect(rows.nth(1)).toContainText('0.803');
   await expect(rows.nth(2)).toContainText('RT-DETR');
   await expect(rows.nth(2)).toContainText('0.805');
+});
+
+test('VietNorm page links the live demo and the repo', async ({ page }) => {
+  await page.goto('/projects/vietnorm/');
+  const header = page.locator('article header');
+  await expect(header.locator('a[href="https://huggingface.co/spaces/qnghi13/VietNorm"]')).toBeVisible();
+  await expect(header.locator('a[href="https://github.com/qnghi13/VietNorm"]')).toBeVisible();
+  await expect(page.locator('[data-project-metrics]')).toContainText('84%');
+  await expect(page.locator('[data-gallery] img')).toHaveCount(2);
+});
+
+test('Medical RAG page says it is a team project and shows no GitHub button', async ({ page }) => {
+  await page.goto('/vi/projects/medical-rag/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Medical RAG');
+  await expect(page.locator('article header')).toContainText('Nhóm 4 người');
+  await expect(page.locator('article header a[href*="github.com"]')).toHaveCount(0);
+  await expect(page.locator('[data-project-metrics]')).toContainText('0.927');
 });
 
 test('language switch on a deep link keeps the project', async ({ page }) => {

@@ -14,7 +14,7 @@ for (const width of [1280, 1024, 768, 390]) {
       await page.goto(path);
       expect(await overflowingMetrics(page, '[data-project-card] [data-metric-value]')).toEqual([]);
     }
-    for (const path of ['/projects/legal-rag/', '/vi/projects/legal-rag/']) {
+    for (const path of ['/projects/legal-rag/', '/vi/projects/legal-rag/', '/projects/vietnorm/', '/vi/projects/medical-rag/']) {
       await page.goto(path);
       expect(await overflowingMetrics(page, '[data-project-metrics] [data-metric-value]')).toEqual([]);
     }
@@ -88,7 +88,7 @@ test.describe('small phones (320px)', () => {
 for (const width of [1440, 768, 390]) {
   test(`project metric rows fill the width (no lone box) at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const slug of ['da-agent', 'legal-rag', 'fall-detection']) {
+    for (const slug of ['da-agent', 'vietnorm', 'medical-rag', 'legal-rag', 'fall-detection']) {
       await page.goto(`/projects/${slug}/`);
       const gap = await page.locator('[data-project-metrics]').evaluate((dl) => {
         const d = dl.getBoundingClientRect();
@@ -119,9 +119,16 @@ test.describe('mobile menu keyboard', () => {
 test('no page scrolls sideways on a 320px phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   const paths = ['/', '/vi/', '/404'];
-  for (const s of ['da-agent', 'legal-rag', 'fall-detection', 'vietnorm']) paths.push(`/projects/${s}/`, `/vi/projects/${s}/`);
+  for (const s of ['da-agent', 'vietnorm', 'medical-rag', 'legal-rag', 'fall-detection']) paths.push(`/projects/${s}/`, `/vi/projects/${s}/`);
   for (const p of paths) {
     await page.goto(p);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), p).toBeLessThanOrEqual(0);
   }
+});
+
+test('side-by-side project cards start their titles on the same line', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const top = (slug: string) => page.locator(`[data-project-card][data-slug="${slug}"] h3`).evaluate((h) => h.getBoundingClientRect().top - h.closest('[data-project-card]')!.getBoundingClientRect().top);
+  expect(Math.abs((await top('vietnorm')) - (await top('medical-rag')))).toBeLessThan(1);
 });

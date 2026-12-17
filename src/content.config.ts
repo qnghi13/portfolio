@@ -12,15 +12,20 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      slug: z.enum(['da-agent', 'legal-rag', 'fall-detection', 'vietnorm']),
+      slug: z.enum(['da-agent', 'vietnorm', 'medical-rag', 'legal-rag', 'fall-detection']),
       lang: z.enum(['en', 'vi']),
       order: z.number(),
       featured: z.boolean().default(false),
+      // older work, not on the current CV: listed under 'Other projects'
+      other: z.boolean().default(false),
       status: z.enum(['done', 'in-progress']),
       summary: z.string(),
       metrics: z.array(z.object({ label: z.string(), value: z.string() })),
       tech: z.array(z.string()),
-      github: z.url(),
+      github: z.url().optional(),
+      demo: z.url().optional(),
+      // shown as a tag, e.g. 'Team of 4'
+      team: z.string().optional(),
       images: z.array(z.object({ src: image(), alt: z.string() })).default([]),
       video: z.boolean().default(false),
       chart: z

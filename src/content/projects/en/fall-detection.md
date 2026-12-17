@@ -2,7 +2,8 @@
 title: Real-time Fall Detection System
 slug: fall-detection
 lang: en
-order: 3
+order: 5
+other: true
 status: done
 summary: Detects falls from live video in real time. Three detectors were fine-tuned and compared; the lightest one won on both accuracy and speed.
 metrics:

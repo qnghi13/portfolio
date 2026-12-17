@@ -6,12 +6,22 @@ import { t, type Locale } from '../i18n';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const projects = (await getCollection('projects', (p) => p.data.lang === locale)).sort((a, b) => a.data.order - b.data.order);
+const main = projects.filter((p) => !p.data.other);
+const other = projects.filter((p) => p.data.other);
 ---
 <section id="projects" data-morph="cube" class="relative z-10 px-6 py-20 sm:py-32">
   <div class="mx-auto max-w-6xl">
     <SectionHeading eyebrow={t(locale, 'projects.eyebrow')} title={t(locale, 'projects.title')} lead={t(locale, 'projects.lead')} />
-    <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3" style="perspective: 1400px">
-      {projects.map((p, i) => <ProjectCard project={p} locale={locale} index={i} />)}
+    <div data-main-projects class="mt-14 grid gap-6 md:grid-cols-2" style="perspective: 1400px">
+      {main.map((p, i) => <ProjectCard project={p} locale={locale} index={i} />)}
     </div>
+    {other.length > 0 && (
+      <div data-other-projects class="mt-20">
+        <h3 class="eyebrow" data-reveal>{t(locale, 'projects.other')}</h3>
+        <div class="mt-6 grid gap-6 md:grid-cols-2" style="perspective: 1400px">
+          {other.map((p, i) => <ProjectCard project={p} locale={locale} index={main.length + i} compact />)}
+        </div>
+      </div>
+    )}
   </div>
 </section>

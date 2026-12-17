@@ -2,7 +2,8 @@
 title: Legal RAG Assistant for Vietnamese Labor Law
 slug: legal-rag
 lang: en
-order: 2
+order: 4
+other: true
 status: done
 summary: A chatbot that answers Vietnamese labor law questions only from retrieved legal text — and cites the exact article and clause behind every answer.
 metrics:

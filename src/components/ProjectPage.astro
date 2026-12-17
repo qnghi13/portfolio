@@ -32,12 +32,14 @@ const showVideo = d.video && SITE.youtubeDemoId;
           <span class="font-mono text-xs text-muted">{String(d.order).padStart(2, '0')}</span>
           {d.featured && <span class="tag !border-cyan/40 !text-cyan">{t(locale, 'projects.featured')}</span>}
           {d.status === 'in-progress' && <span class="tag !border-amber-300/40 !text-amber-200">{t(locale, 'status.in-progress')}</span>}
+          {d.team && <span class="tag">{d.team}</span>}
         </div>
         <h1 class="mt-4 text-4xl font-extrabold tracking-tight text-white text-balance sm:text-5xl">{d.title}</h1>
         <p class="mt-5 text-lg text-slate-300 text-pretty">{d.summary}</p>
         <div class="mt-7 flex flex-wrap gap-3">
-          <a href={d.github} target="_blank" rel="noopener" class="btn btn-primary"><Icon name="github" /> GitHub</a>
-          <a href={SITE.cvPath} download="CV-PhanHoangQuangNghi.pdf" class="btn btn-ghost"><Icon name="download" size={16} /> {t(locale, 'nav.cv')}</a>
+          {d.demo && <a href={d.demo} target="_blank" rel="noopener" class="btn btn-primary"><Icon name="play" size={16} /> {t(locale, 'projects.demo')}</a>}
+          {d.github && <a href={d.github} target="_blank" rel="noopener" class:list={['btn', d.demo ? 'btn-ghost' : 'btn-primary']}><Icon name="github" /> GitHub</a>}
+          <a href={SITE.cvPath} download="CV-PhanHoangQuangNghi.pdf" class:list={['btn', d.demo || d.github ? 'btn-ghost' : 'btn-primary']}><Icon name="download" size={16} /> {t(locale, 'nav.cv')}</a>
         </div>
       </header>
 
